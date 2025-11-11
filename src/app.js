@@ -1,11 +1,16 @@
-const express = require('express')
-require('dotenv').config()
+const express = require('express');
+const path = require('path')
+require('dotenv').config();
 const app = express();
-const appRouter = require("./routes/appRouter")
+const appRouter = require("./routes/appRouter");
 
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+app.use(express.urlencoded({ extended: true }));
 app.use("/", appRouter)
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-	console.log(`App listening on port ${PORT}`)
+app.listen(PORT, (error) => {
+	if (error) throw error
+	console.log(`App listening on port ${PORT}`);
 })
