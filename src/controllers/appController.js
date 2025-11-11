@@ -3,7 +3,8 @@ const db = require("../db/queries");
 exports.availableSearchUsersGet = async (req, res) => {
   if (req.query.search) {
     const username = req.query.search;
-    res.send(await db.searchUsername(username));
+    const result = await db.searchUsername(username);
+    res.render("home", { usernames: result });
     return;
   }
   const usernames = await db.getAllUsernames();

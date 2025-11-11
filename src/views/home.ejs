@@ -9,6 +9,10 @@
     <nav>
       <a href="/new">New User</a>
       <a href="/delete">Delete All Users</a>
+      <form action="/" method="GET">
+        <input type="text" name="search" placeholder="Search" />
+        <button type="submit">Search</button>
+      </form>
     </nav>
     <ul>
       <% usernames.map(username => { %>
