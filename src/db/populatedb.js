@@ -1,6 +1,7 @@
 #! /usr/bin/env node
 
 const { Client } = require("pg")
+const { argv } = require("process")
 require('dotenv').config()
 
 const SQL = `
@@ -10,10 +11,15 @@ const SQL = `
 `;
 
 async function main() {
-	const client = new Client({ connectionString: process.env.DBURL })
+	const client = new Client({ connectionString: process.env.DBURL || argv[2] })
 	await client.connect();
-	await client.query(SQL);
-	await client.end()
+	try {
+		await client.query(SQL);
+	} catch (err) {
+		console.error(err);
+	} finally {
+		await client.end()
+	}
 	console.log("done")
 }
 
